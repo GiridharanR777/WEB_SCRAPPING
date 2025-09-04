@@ -1,0 +1,57 @@
+[
+    {
+        "Title": "Data Scientist",
+        "Company": "ABC Tech",
+        "Location": "Bengaluru",
+        "Experience": "0-3 years",
+        "Salary": "₹6,00,000",
+        "Type": "Full-Time",
+        "Rating": "4.2",
+        "Reviews": "120",
+        "Link": "https://abc.com/jobs/1"
+    },
+    {
+        "Title": "Machine Learning Engineer",
+        "Company": "XYZ Solutions",
+        "Location": "Chennai",
+        "Experience": "2-5 years",
+        "Salary": "₹8,50,000",
+        "Type": "Full-Time",
+        "Rating": "4.5",
+        "Reviews": "80",
+        "Link": "https://xyz.com/jobs/2"
+    },
+    {
+        "Title": "AI Researcher",
+        "Company": "TechLabs",
+        "Location": "Pune",
+        "Experience": "3-7 years",
+        "Salary": "₹12,00,000",
+        "Type": "Remote",
+        "Rating": "4.0",
+        "Reviews": "50",
+        "Link": "https://techlabs.com/jobs/3"
+    },
+    {
+        "Title": "Frontend Developer",
+        "Company": "WebSoft",
+        "Location": "Bengaluru",
+        "Experience": "1-4 years",
+        "Salary": "₹5,50,000",
+        "Type": "Part-Time",
+        "Rating": "4.1",
+        "Reviews": "35",
+        "Link": "https://websoft.com/jobs/4"
+    },
+    {
+        "Title": "Backend Developer",
+        "Company": "CodeBase",
+        "Location": "Chennai",
+        "Experience": "2-6 years",
+        "Salary": "₹9,00,000",
+        "Type": "Full-Time",
+        "Rating": "4.3",
+        "Reviews": "60",
+        "Link": "https://codebase.com/jobs/5"
+    }
+]

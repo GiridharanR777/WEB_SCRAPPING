@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Job Portal</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; background-color: #f7f7f7; }
+        h1 { text-align: center; }
+        .filter { text-align:center; margin-bottom:20px; }
+        .filter input, .filter select { padding:5px; margin:5px; }
+        .job-card {
+            background-color: #fff; border:1px solid #ddd; padding:15px;
+            margin:10px 0; border-radius:8px; box-shadow:0 2px 5px rgba(0,0,0,0.1);
+        }
+        .job-card a { text-decoration:none; color:#0073e6; font-weight:bold; }
+        .job-card span { display:inline-block; margin-right:15px; font-size:0.9em; color:#555; }
+        .pagination { text-align:center; margin-top:20px; }
+        .pagination button { padding:5px 10px; margin:2px; }
+    </style>
+</head>
+<body>
+<h1>Job Portal</h1>
+
+<div class="filter">
+    <input type="text" id="keyword" placeholder="Keyword">
+    <input type="text" id="location" placeholder="Location">
+    <select id="job-type">
+        <option value="">Any Type</option>
+        <option value="Full-Time">Full-Time</option>
+        <option value="Part-Time">Part-Time</option>
+        <option value="Remote">Remote</option>
+    </select>
+    <button onclick="filterJobs()">Search</button>
+</div>
+
+<div id="job-list"></div>
+
+<div class="pagination">
+    <button onclick="prevPage()">Previous</button>
+    <span id="page-number">1</span>
+    <button onclick="nextPage()">Next</button>
+</div>
+
+<script>
+const jobs = [
+    { title:"Data Scientist", company:"ABC Tech", location:"Bengaluru", experience:"0-3 years", salary:"₹6,00,000", link:"https://abc.com/jobs/1", rating:"4.2", reviews:120, type:"Full-Time" },
+    { title:"Machine Learning Engineer", company:"XYZ Solutions", location:"Chennai", experience:"2-5 years", salary:"₹8,50,000", link:"https://xyz.com/jobs/2", rating:"4.5", reviews:80, type:"Full-Time" },
+    { title:"AI Researcher", company:"TechLabs", location:"Pune", experience:"3-7 years", salary:"₹12,00,000", link:"https://techlabs.com/jobs/3", rating:"4.0", reviews:50, type:"Remote" },
+    { title:"Frontend Developer", company:"WebSoft", location:"Bengaluru", experience:"1-4 years", salary:"₹5,50,000", link:"https://websoft.com/jobs/4", rating:"4.1", reviews:35, type:"Part-Time" },
+    { title:"Backend Developer", company:"CodeBase", location:"Chennai", experience:"2-6 years", salary:"₹9,00,000", link:"https://codebase.com/jobs/5", rating:"4.3", reviews:60, type:"Full-Time" },
+    { title:"Data Analyst", company:"DataCorp", location:"Pune", experience:"0-2 years", salary:"₹4,50,000", link:"https://datacorp.com/jobs/6", rating:"4.0", reviews:25, type:"Full-Time" }
+];
+
+// Pagination
+let currentPage = 1;
+const pageSize = 3;
+const totalPages = Math.ceil(jobs.length / pageSize);
+
+const jobListDiv = document.getElementById("job-list");
+const pageNumberSpan = document.getElementById("page-number");
+
+function renderJobs(jobsToRender) {
+    jobListDiv.innerHTML = "";
+    jobsToRender.forEach(job => {
+        const jobCard = document.createElement("div");
+        jobCard.className = "job-card";
+        jobCard.innerHTML = `
+            <a href="${job.link}" target="_blank">${job.title}</a>
+            <div>
+                <span>Company: ${job.company}</span>
+                <span>Location: ${job.location}</span>
+                <span>Experience: ${job.experience}</span>
+                <span>Salary: ${job.salary}</span>
+                <span>Type: ${job.type}</span>
+                <span>Rating: ${job.rating} ⭐ (${job.reviews} reviews)</span>
+            </div>
+        `;
+        jobListDiv.appendChild(jobCard);
+    });
+    pageNumberSpan.textContent = currentPage;
+}
+
+function filterJobs() {
+    const keyword = document.getElementById("keyword").value.toLowerCase();
+    const location = document.getElementById("location").value.toLowerCase();
+    const jobType = document.getElementById("job-type").value;
+
+    const filtered = jobs.filter(job =>
+        (!keyword || job.title.toLowerCase().includes(keyword)) &&
+        (!location || job.location.toLowerCase().includes(location)) &&
+        (!jobType || job.type === jobType)
+    );
+
+    currentPage = 1;
+    renderJobs(filtered.slice(0, pageSize));
+}
+
+function nextPage() {
+    if(currentPage < totalPages) {
+        currentPage++;
+        renderJobs(jobs.slice((currentPage-1)*pageSize, currentPage*pageSize));
+    }
+}
+function prevPage() {
+    if(currentPage > 1) {
+        currentPage--;
+        renderJobs(jobs.slice((currentPage-1)*pageSize, currentPage*pageSize));
+    }
+}
+
+// Initial render
+renderJobs(jobs.slice(0, pageSize));
+</script>
+</body>
+</html>
